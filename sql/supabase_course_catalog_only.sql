@@ -1,4 +1,4 @@
--- Sentient course catalog only (safe when entitlements/billing tables already exist)
+ -- Sentient course catalog only (safe when entitlements/billing tables already exist)
 --
 -- Use this when you already ran supabase_entitlements_rls.sql and got:
 --   ERROR: column "status" does not exist

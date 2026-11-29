@@ -7,11 +7,11 @@ FastAPI backend for the AI chat companion, billing, course context (RAG), and se
 | | Score |
 |---|-------|
 | Infrastructure (auth, chat, Stripe, entitlements, RAG, deploy) | **~9/10** |
-| Product moat (profile + memory foundation) | **~4/10** | Phase 1 profile + Phase 2 tables/events wired; extraction pipeline still Phase 2+ |
+| Product moat (profile memory foundation) | **~4/10** | Phase 1 profile  Phase 2 tables/events wired; extraction pipeline still Phase 2 |
 
 **Build order:** [`MVP_NORTH_STAR.md`](../documentation/ExecutiveSummary/MVP_NORTH_STAR.md) · [`documentation/ExecutiveSummary/MVP_LAUNCH_SCOPE.md`](../documentation/ExecutiveSummary/MVP_LAUNCH_SCOPE.md)
 
-**MVP Launch backend:** Track B `user_profile` + Track C **voice+RAG** (same `/chat` path) + Track D **analytics**  not admin UI.
+**MVP Launch backend:** Track B `user_profile` Track C **voiceRAG** (same `/chat` path)  Track D **analytics**  not admin UI.
 
 **Launch gates:** [`SECURITY_AND_REMAINING_WORK.md`](../documentation/Security/SECURITY_AND_REMAINING_WORK.md) (Tracks A–D)
 
@@ -39,15 +39,15 @@ For deploying from this monorepo, splitting into a second Git repo, and staging 
 Companion-first product direction:
 
 - `/chat` is the main user-facing interface (not “open course first”).
-- **Phase 1 shipped:** `user_profile` + prompt injection on every `/chat` turn.
-- **Phase 2 foundation:** `user_facts`, `user_goals`, `memory_events` tables + `app/memory.py` injection; `record_memory_event` on Complete day. LLM extraction still post-launch.
-- Courses are **context for the AI** (RAG + entitlements + optional daily themes), not the product shell.
+- **Phase 1 shipped:** `user_profile`  prompt injection on every `/chat` turn.
+- **Phase 2 foundation:** `user_facts`, `user_goals`, `memory_events` tables  `app/memory.py` injection; `record_memory_event` on Complete day. LLM extraction still post-launch.
+- Courses are **context for the AI** (RAG  entitlements  optional daily themes), not the product shell.
 
 ## Endpoints
 
 - `GET /health`
 - `POST /chat`
-- `POST /chat/stream` (SSE; daily practice + streamed LLM)
+- `POST /chat/stream` (SSE; daily practice  streamed LLM)
 - `POST /chat/voice` (STT → same `/chat` brain → TTS)
 - `POST /sessions`
 - `GET /sessions/{session_id}/messages?limit=50`
@@ -205,7 +205,7 @@ Folder layout: see `rag/raw/README.txt` and `rag/raw/ben/README.txt`.
 
 ## Course Catalog And Billing
 
-> **Truth banner (September 2026):** Locked commercial model is trial + **$14.99/mo** via Apple and Google. Companion Plus/Pro and free dialogue tiers are cancelled. See `documentation/STATUS/PRODUCT_DECISIONS_LOCKED.md`. One-time Stripe course paths may remain for legacy SKUs. In production the course catalog must come from Postgres (no silent filesystem fallback).
+> **Truth banner (September 2026):** Locked commercial model is trial  **$14.99/mo** via Apple and Google. Companion Plus/Pro and free dialogue tiers are cancelled. See `documentation/STATUS/PRODUCT_DECISIONS_LOCKED.md`. One-time Stripe course paths may remain for legacy SKUs. In production the course catalog must come from Postgres (no silent filesystem fallback).
 
 The backend course catalog is still available, but it now serves the broader companion experience as support content rather than the app's primary product.
 
@@ -297,7 +297,7 @@ Advance after the user completes a day:
 
 `POST /courses/{course_slug}/progress/advance`
 
-Guide mode uses a **theme block** in the system prompt (coach in your own words, use RAG + profile). Legacy **script mode** (`SCHEDULE_MODE=script` + `Say: "..."` lines) is still available for QA via `app/lesson_script.py`.
+Guide mode uses a **theme block** in the system prompt (coach in your own words, use RAG  profile). Legacy **script mode** (`SCHEDULE_MODE=script`  `Say: "..."` lines) is still available for QA via `app/lesson_script.py`.
 
 ### Code
 
@@ -323,7 +323,7 @@ Stripe CLI and webhook testing guide:
 
 ### Phase 1  highest ROI (moat)
 
-1. **`user_profile`**  SQL migration + RLS + `GET`/`PATCH /profile`
+1. **`user_profile`**  SQL migration  RLS  `GET`/`PATCH /profile`
 2. **Prompt injection**  load profile in `chat_service.py`; add `USER PROFILE` block to system prompt (`primary_goal`, `current_focus`, `biggest_obstacle`, `motivation_type`)
 3. **Onboarding or first-chat capture**  write profile row (manual fields OK; no extraction engine required for v1)
 
@@ -331,7 +331,7 @@ Stripe CLI and webhook testing guide:
 
 - Prod env: `AUTH_ENFORCED`, `CHAT_TOKEN_ENFORCED`, `RATE_LIMIT_ENABLED`, live Stripe webhook, CORS, Supabase redirects (`SECURITY_AND_REMAINING_WORK.md`)
 
-### Phase 2  memory+
+### Phase 2  memory
 
 - `user_facts`, `user_goals`, `memory_events`, extraction pipeline (`MVP_NORTH_STAR.md`)
 
