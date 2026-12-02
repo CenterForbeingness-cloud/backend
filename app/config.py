@@ -57,10 +57,27 @@ STRIPE_PRICE_BY_COURSE_SLUG: dict[str, str] = {
     )
     if (price_id := os.getenv(env_key, "").strip())
 }
-# Apple App Store + Google Play monthly subscription (verify path later).
-STORE_SUBSCRIPTION_PRODUCT_ID = (
-    os.getenv("STORE_SUBSCRIPTION_PRODUCT_ID", "sentient_monthly").strip()
+# Apple App Store + Google Play monthly subscription product IDs (verify later).
+GOOGLE_SUBSCRIPTION_PRODUCT_ID = (
+    os.getenv("GOOGLE_SUBSCRIPTION_PRODUCT_ID", "sentient_monthly").strip()
     or "sentient_monthly"
+)
+APPLE_SUBSCRIPTION_PRODUCT_ID = (
+    os.getenv(
+        "APPLE_SUBSCRIPTION_PRODUCT_ID", "co.sentient.premium.monthly"
+    ).strip()
+    or "co.sentient.premium.monthly"
+)
+# Back-compat alias (Google ID). Prefer the platform-specific names above.
+STORE_SUBSCRIPTION_PRODUCT_ID = (
+    os.getenv("STORE_SUBSCRIPTION_PRODUCT_ID", "").strip()
+    or GOOGLE_SUBSCRIPTION_PRODUCT_ID
+)
+STORE_SUBSCRIPTION_PRODUCT_IDS = frozenset(
+    {
+        GOOGLE_SUBSCRIPTION_PRODUCT_ID,
+        APPLE_SUBSCRIPTION_PRODUCT_ID,
+    }
 )
 FAIR_USE_LIMIT = int(os.getenv("FAIR_USE_LIMIT", "100"))
 QUOTA_RESET_PERIOD_HOURS = int(os.getenv("QUOTA_RESET_PERIOD_HOURS", "24"))
